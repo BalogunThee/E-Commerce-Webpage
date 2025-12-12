@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thoscene Hub- Online Shopping</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #1e3a8a;
+            color: white;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* Header Styles */
+        .header-top {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        
+        .search-container {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .search-bar {
+            width: 100%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .search-bar::placeholder {
+            color: #333;
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 7px 15px;
+            cursor: pointer;
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .header-icons a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+        }
+        
+        .header-icons i {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #1e3a8a;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Navigation Menu */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-menu a {
+            font-weight: 600;
+            color: #333;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            color: #1e3a8a;
+        }
+        
+        .nav-menu a:hover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #1e3a8a;
+        }
+        
+        /* Flash Sales Banner */
+        .flash-sales-banner {
+            background-color: #1e3a8a;
+            padding: 15px 0;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .flash-sales-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .flash-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .flash-title h2 {
+            color: #ff6600;
+            font-size: 24px;
+        }
+        
+        .flash-tag {
+            background-color: #ff3333;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .countdown {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .countdown-text {
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .timer {
+            display: flex;
+            gap: 5px;
+            background-color: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .timer span {
+            background-color: #222;
+            padding: 3px 6px;
+            border-radius: 3px;
+        }
+        
+        .see-all-btn {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .see-all-btn:hover {
+            background-color: #e689;
+        }
+        
+        /* Flash Sales Products */
+        .flash-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .flash-product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        .flash-product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color:#1e3a8a;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .product-image {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .product-image img {
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .product-info {
+            padding: 15px;
+            color: black;
+        }
+        
+        .product-name {
+            font-size: 14px;
+            margin-bottom: 10px;
+            height: 40px;
+            overflow: hidden;
+            line-height: 1.4; 
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .current-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+        
+        .original-price {
+            font-size: 14px;
+            color: #333;
+            text-decoration: line-through;
+        }
+        
+        .discount {
+            background-color: #1e3a8a;
+            color: #ff6600;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .deal-progress {
+            margin-bottom: 15px;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background-color: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #333;
+            width: 70%; /* This would be dynamic in a real app */
+        }
+        
+        .items-left {
+            font-size: 12px;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #e68;
+        }
+        
+        /* Product Details Page Styles */
+        .product-details-container {
+            background-color: Black;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .product-gallery {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .main-image {
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .main-image img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        
+        .thumbnail-images {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .thumbnail {
+            width: 70px;
+            height: 70px;
+            border: 1px solid black;
+            border-radius: 5px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .thumbnail.active {
+            border-color: Black;
+        }
+        
+        .thumbnail img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .product-info-details h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: black;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .stars {
+            color: #333;
+        }
+        
+        .rating-count {
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .price-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .price-details {
+            font-size: 32px;
+            font-weight: 700;
+            color: #fef3c7;
+        }
+        
+        .original-price-details {
+            font-size: 20px;
+            color: #333;
+            text-decoration: line-through;
+        }
+        
+        .discount-badge {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .product-description {
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: black;
+        }
+        
+        .product-features {
+            margin-bottom: 30px;
+        }
+        
+        .product-features h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .product-features ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        
+        .product-features li {
+            margin-bottom: 8px;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+        
+        .quantity-selector label {
+            font-weight: 600;
+        }
+        
+        .quantity-input {
+            display: flex;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background-color: #1e3a8a;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .quantity-input input {
+            width: 60px;
+            height: 40px;
+            border: none;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn-buy-now {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-buy-now:hover {
+            background-color: #e65;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: ;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #ff9;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: #ff9900;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+            color: #aaa;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            margin: 20px 0;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        .breadcrumb a {
+            color: white;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .product-details-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .flash-products {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+            
+            .nav-menu {
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-top .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-container {
+                max-width: 100%;
+                margin: 10px 0;
+            }
+            
+            .flash-sales-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .countdown {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .main-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .flash-products {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                gap: 15px;
+            }
+            
+            .main-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Page -->
+    <div id="home-page">
+        <!-- Header -->
+        <div class="header-top">
+            <div class="container">
+                <div class="logo">THOSCENE HUB</div>
+                
+                <div class="search-container">
+                    <input type="text" class="search-bar" placeholder="Search products, brands and categories">
+                    <button class="search-btn">Search</button>
+                </div>
+                
+                <div class="header-icons">
+                    <a href="#">
+                        <i class="fas fa-user"></i>
+                        <span>Account</span>
+                    </a>
+                    <a href="#">
+                        <i class="fas fa-heart"></i>
+                        <span>Wishlist</span>
+                    </a>
+                    <a href="#" style="position: relative;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Cart</span>
+                        <span class="cart-count">3</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Menu -->
+        <nav>
+            <div class="container">
+                <div class="main-nav">
+                    <ul class="nav-menu">
+                        <li><a href="#home-page">Home</a></li>
+                        <li><a href="#home-and-office">Home and Office</a></li>
+                        <li><a href="#health-beauty">Health and Beauty</a></li>
+                        <li><a href="#kids">Kids</a></li>
+                        <li><a href="#electronics">Electronics and Computing</a></li>
+                        <li><a href="#automobile">Automobile</a></li>
+                        <li><a href="#sports">Sports</a></li>
+                        <li><a href="#fashion">Fashion</a></li>
+                        <li><a href="#grocery">Grocery</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Flash Sales Section -->
+        <div class="container">
+            <div class="flash-sales-banner">
+                <div class="flash-sales-header">
+                    <div class="flash-title">
+                        <h2>Flash Sales</h2>
+                        <span class="flash-tag">HOT</span>
+                    </div>
+                    
+                    <div class="countdown">
+                        <div class="countdown-text">Time Left:</div>
+                        <div class="timer">
+                            <span>00</span>h : 
+                            <span>26</span>m : 
+                            <span>46</span>s
+                        </div>
+                        <a href="#" class="see-all-btn">See All</a>
+                    </div>
+                </div>
+                
+                <!-- Flash Sales Products -->
+                <div class="flash-products">
+                    <!-- Product 1 -->
+                    <div class="flash-product-card">
+                        <div class="product-badge">-9%</div>
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80" alt="XIAOMI REDMI A5">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">XIAOMI REDMI A5 - 6.88" Display, 4GB RAM, 128GB ROM</div>
+                            <div class="product-price">
+                                <span class="current-price">$102,000</span>
+                                <span class="original-price">$112,000</span>
+                                <span class="discount">-9%</span>
+                            </div>
+                            <div class="deal-progress">
+                                <div class="progress-text">
+                                    <span>Sold: 74%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 74%;"></div>
+                                </div>
+                            </div>
+                            <div class="items-left">80 items left</div>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 2 -->
+                    <div class="flash-product-card">
+                        <div class="product-badge">-8%</div>
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1128&q=80" alt="XIAOMI REDMI A5">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">XIAOMI REDMI A5 - 6.88" Display, 6GB RAM, 128GB ROM</div>
+                            <div class="product-price">
+                                <span class="current-price">$ 90,000</span>
+                                <span class="original-price">$ 98,000</span>
+                                <span class="discount">-8%</span>
+                            </div>
+                            <div class="deal-progress">
+                                <div class="progress-text">
+                                    <span>Sold: 36%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 36%;"></div>
+                                </div>
+                            </div>
+                            <div class="items-left">80 items left</div>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 3 -->
+                    <div class="flash-product-card">
+                        <div class="product-badge">-6%</div>
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80" alt="Air Conditioner">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Royal THP Split Basic Air Conditioner - 2.5HP</div>
+                            <div class="product-price">
+                                <span class="current-price">$279,000</span>
+                                <span class="original-price">$297,000</span>
+                                <span class="discount">-6%</span>
+                            </div>
+                            <div class="deal-progress">
+                                <div class="progress-text">
+                                    <span>Sold: 64%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 64%;"></div>
+                                </div>
+                            </div>
+                            <div class="items-left">7 items left</div>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 4 -->
+                    <div class="flash-product-card">
+                        <div class="product-badge">-14%</div>
+                        <div class="product-image">
+<img src="https://spectrumonline.ng/wp-content/uploads/2025/08/Xiaomi-Redmi-15C-5G.webp" alt="Redmi 15C">                        </div>
+                        <div class="product-info">
+                            <div class="product-name">XIAOMI Redmi 15C 6.9" 4GB RAM 128GB ROM</div>
+                            <div class="product-price">
+                                <span class="current-price">$122,643</span>
+                                <span class="original-price">$142,235</span>
+                                <span class="discount">-14%</span>
+                            </div>
+                            <div class="deal-progress">
+                                <div class="progress-text">
+                                    <span>Sold: 55%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 55%;"></div>
+                                </div>
+                            </div>
+                            <div class="items-left">80 items left</div>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 5 -->
+                    <div class="flash-product-card">
+                        <div class="product-badge">-4%</div>
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" alt="Double Door Fridge">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Aeon 85L Double Door Fridge - Dark Grey</div>
+                            <div class="product-price">
+                                <span class="current-price">$181,000</span>
+                                <span class="original-price">$188,000</span>
+                                <span class="discount">-4%</span>
+                            </div>
+                            <div class="deal-progress">
+                                <div class="progress-text">
+                                    <span>Sold: 21%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 21%;"></div>
+                                </div>
+                            </div>
+                            <div class="items-left">79 items left</div>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                    <!-- Product 6 - Female Clothing -->
+<div class="flash-product-card">
+    <div class="product-badge">-25%</div>
+    <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Elegant Dress">
+    </div>
+    <div class="product-info">
+        <div class="product-name">Silk Evening Dress - Midnight Blue</div>
+        <div class="product-price">
+            <span class="current-price">$ 89.99</span>
+            <span class="original-price">$ 120.00</span>
+            <span class="discount">-25%</span>
+        </div>
+        <div class="deal-progress">
+            <div class="progress-text">
+                <span>Sold: 68%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: 68%;"></div>
+            </div>
+        </div>
+        <div class="items-left">32 items left</div>
+        <button class="add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- Product 7 - Female Clothing -->
+<div class="flash-product-card">
+    <div class="product-badge">-15%</div>
+    <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1135&q=80" alt="Summer Blouse">
+    </div>
+    <div class="product-info">
+        <div class="product-name">Floral Summer Blouse - Pastel Collection</div>
+        <div class="product-price">
+            <span class="current-price">$ 34.50</span>
+            <span class="original-price">$ 40.50</span>
+            <span class="discount">-15%</span>
+        </div>
+        <div class="deal-progress">
+            <div class="progress-text">
+                <span>Sold: 42%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: 42%;"></div>
+            </div>
+        </div>
+        <div class="items-left">58 items left</div>
+        <button class="add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- Product 8 - Female Clothing -->
+<div class="flash-product-card">
+    <div class="product-badge">-30%</div>
+    <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?ixlib=rb-4.0.3&auto=format&fit=crop&w=987&q=80" alt="Designer Jeans">
+    </div>
+    <div class="product-info">
+        <div class="product-name">Designer High-Waist Jeans - Classic Blue</div>
+        <div class="product-price">
+            <span class="current-price">$ 69.99</span>
+            <span class="original-price">$ 99.99</span>
+            <span class="discount">-30%</span>
+        </div>
+        <div class="deal-progress">
+            <div class="progress-text">
+                <span>Sold: 75%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: 75%;"></div>
+            </div>
+        </div>
+        <div class="items-left">25 items left</div>
+        <button class="add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- Product 9 - Male Clothing -->
+<div class="flash-product-card">
+    <div class="product-badge">-20%</div>
+    <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1008&q=80" alt="Business Suit">
+    </div>
+    <div class="product-info">
+        <div class="product-name">Premium Business Suit - Navy Blue</div>
+        <div class="product-price">
+            <span class="current-price">$ 249.99</span>
+            <span class="original-price">$ 312.50</span>
+            <span class="discount">-20%</span>
+        </div>
+        <div class="deal-progress">
+            <div class="progress-text">
+                <span>Sold: 55%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: 55%;"></div>
+            </div>
+        </div>
+        <div class="items-left">45 items left</div>
+        <button class="add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- Product 10 - Male Clothing -->
+<div class="flash-product-card">
+    <div class="product-badge">-10%</div>
+    <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1010&q=80" alt="Casual Shirt">
+    </div>
+    <div class="product-info">
+        <div class="product-name">Casual Linen Shirt - Olive Green</div>
+        <div class="product-price">
+            <span class="current-price">$ 44.99</span>
+            <span class="original-price">$ 49.99</span>
+            <span class="discount">-10%</span>
+        </div>
+        <div class="deal-progress">
+            <div class="progress-text">
+                <span>Sold: 38%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: 38%;"></div>
+            </div>
+        </div>
+        <div class="items-left">62 items left</div>
+        <button class="add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- Product 11 - Male Clothing -->
+<div class="flash-product-card">
+    <div class="product-badge">-40%</div>
+    <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?ixlib=rb-4.0.3&auto=format&fit=crop&w=986&q=80" alt="Leather Jacket">
+    </div>
+    <div class="product-info">
+        <div class="product-name">Genuine Leather Jacket - Black</div>
+        <div class="product-price">
+            <span class="current-price">$ 179.99</span>
+            <span class="original-price">$ 299.99</span>
+            <span class="discount">-40%</span>
+        </div>
+        <div class="deal-progress">
+            <div class="progress-text">
+                <span>Sold: 82%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: 82%;"></div>
+            </div>
+        </div>
+        <div class="items-left">18 items left</div>
+        <button class="add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- Product 12 - Makeup Kit -->
+<div class="flash-product-card">
+    <div class="product-badge">-35%</div>
+    <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1185&q=80" alt="Professional Makeup Kit">
+    </div>
+    <div class="product-info">
+        <div class="product-name">Professional Makeup Kit - 25 Piece Set</div>
+        <div class="product-price">
+            <span class="current-price">$ 124.99</span>
+            <span class="original-price">$ 192.30</span>
+            <span class="discount">-35%</span>
+        </div>
+        <div class="deal-progress">
+            <div class="progress-text">
+                <span>Sold: 91%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: 91%;"></div>
+            </div>
+        </div>
+        <div class="items-left">9 items left</div>
+        <button class="add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- Product 13 - Makeup Kit -->
+<div class="flash-product-card">
+    <div class="product-badge">-18%</div>
+    <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Travel Makeup Set">
+    </div>
+    <div class="product-info">
+        <div class="product-name">Travel Makeup Essentials Set - Compact</div>
+        <div class="product-price">
+            <span class="current-price">$ 65.50</span>
+            <span class="original-price">$ 79.90</span>
+            <span class="discount">-18%</span>
+        </div>
+        <div class="deal-progress">
+            <div class="progress-text">
+                <span>Sold: 47%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: 47%;"></div>
+            </div>
+        </div>
+        <div class="items-left">53 items left</div>
+        <button class="add-to-cart">Add to Cart</button>
+    </div>
+</div>
+ <!-- Product 14 -->
+                    <div class="flash-product-card">
+                        <div class="product-badge">-14%</div>
+                        <div class="product-image">
+<img src="https://spectrumonline.ng/wp-content/uploads/2025/08/Xiaomi-Redmi-15C-5G.webp" alt="Redmi 15C">                        </div>
+                        <div class="product-info">
+                            <div class="product-name">XIAOMI Redmi 15C 6.9" 4GB RAM 128GB ROM</div>
+                            <div class="product-price">
+                                <span class="current-price">$122,643</span>
+                                <span class="original-price">$142,235</span>
+                                <span class="discount">-14%</span>
+                            </div>
+                            <div class="deal-progress">
+                                <div class="progress-text">
+                                    <span>Sold: 55%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 55%;"></div>
+                                </div>
+                            </div>
+                            <div class="items-left">80 items left</div>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 15 -->
+                    <div class="flash-product-card">
+                        <div class="product-badge">-1%</div>
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80" alt="Microwave">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Hisense 20 Litres Microwave Oven - Silver</div>
+                            <div class="product-price">
+                                <span class="current-price">$ 75,000</span>
+                                <span class="original-price">$ 76,000</span>
+                                <span class="discount">-1%</span>
+                            </div>
+                            <div class="deal-progress">
+                                <div class="progress-text">
+                                    <span>Sold: 22%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 22%;"></div>
+                                </div>
+                            </div>
+                            <div class="items-left">78 items left</div>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>THOSCENE HUB</h3>
+                        <p>Your trusted online shopping destination in Nigeria. We offer a wide range of products at the best prices.</p>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Customer Service</h3>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">How to Shop</a></li>
+                            <li><a href="#">Shipping & Delivery</a></li>
+                            <li><a href="#">Returns & Refunds</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>About THOSCENE HUB</h3>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Terms & Conditions</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">ThosceneHub Blog</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Contact Info</h3>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                            <li><i class="fas fa-phone"></i> +234 800 123 0000</li>
+                            <li><i class="fas fa-envelope"></i> support@thoscenehub.com</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2023 Thoscene Hub. All rights reserved. | 00123 | 12/12/2025</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
